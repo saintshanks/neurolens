@@ -124,6 +124,8 @@ The length of each recording was set by the child's pace on the visual-attention
 
 Two acquisition-timing features alone reach AUC 0.648 and adding them lifts the full model by about 0.09 AUC. That is a confound, not a biomarker: a model using it would be reading the recording session, not the brain. Both features are therefore excluded from the deployed model. The exclusion is exposed in `/api/eeg/model-card` (`excluded_features`), the home page Method rows, the EEG lab notes and the live readout caption.
 
+Reproduce the audit from the repository root with `python -m ml.src.audit_length_confound` (requires the trained feature table and `data/raw/adhdata.csv`).
+
 ### 2.7 Bundled demo subjects
 
 The four EEG demo subjects are real recordings from the cohort, chosen because their held-out (out-of-fold) LOSO predictions were confidently correct. The probabilities shown in the app are from the deployed model trained on all 121 subjects.
@@ -161,6 +163,8 @@ The Spiral Lab demo samples are drawn at random from the full UCI archive (some 
 - Training commands (from the repository root, Python 3.11):
   - `python -m ml.src.train_parkinson`
   - `python -m ml.src.train_eeg`
+- Confound audit (requires the trained EEG feature table and raw CSV):
+  - `python -m ml.src.audit_length_confound` reproduces the duration statistics and the 0.681 / 0.772 / 0.648 AUC comparison in Section 2.6.
 - Deterministic seed 42 for model fitting, data order and permutation importance.
 - Artifacts written:
   - `backend/app/models/parkinson/{model.joblib,metrics.json,feature_importance.json,reference.json}`

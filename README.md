@@ -118,7 +118,7 @@ Recording length was set by each child's pace in the visual-attention task, and 
 - Adding `n_epochs` and `duration_s`: ROC AUC 0.772 (balanced accuracy 0.710)
 - The two length features alone: ROC AUC 0.648 (balanced accuracy 0.629)
 
-Two acquisition-timing features beat the physiological model, so they are excluded from the deployed model so the score reflects EEG physiology, not task duration. The exclusion is disclosed in the model card, the home Method section and the lab notes.
+Two acquisition-timing features beat the physiological model, so they are excluded from the deployed model so the score reflects EEG physiology, not task duration. The exclusion is disclosed in the model card, the home Method section and the lab notes. Reproduce the audit with `python -m ml.src.audit_length_confound`.
 
 ---
 
