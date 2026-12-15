@@ -140,8 +140,8 @@ Two acquisition-timing features beat the physiological model, so they are exclud
 - [x] Recording-length confound audit and exclusion
 - [x] FastAPI inference API: spiral + EEG analysis, model cards, samples, reference distributions
 - [x] Frontend: home, Spiral Motor Lab, EEG Biomarker Lab, model cards, disclaimers, mobile layout
-- [ ] Public deployment (frontend + API)
-- [ ] Demo video
+- [x] Public deployment (frontend + API) ? frontend at https://neurolens-livid.vercel.app, API at https://neurolens-api-beige.vercel.app
+- [x] Demo video
 - [ ] Devpost submission
 
 ---

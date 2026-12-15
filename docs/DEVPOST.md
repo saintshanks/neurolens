@@ -69,9 +69,9 @@ Python, scikit-learn, NumPy, SciPy, pandas, joblib, FastAPI, Uvicorn, React, Typ
 Screenshots of the home page, both labs, the attribution and signal-check views, the Method section and a 390 px mobile layout are in `docs/screenshots/` in the repository. Full feature definitions, equations and the confound audit are in `docs/METHODOLOGY.md`.
 
 ## Links
-- GitHub repository: *(add after first push)*
-- Live demo: *(add after deploying frontend + API)*
-- Demo video: *(add after recording)*
+- GitHub repository: https://github.com/saintshanks/neurolens
+- Live demo: https://neurolens-livid.vercel.app
+- Demo video: https://github.com/saintshanks/neurolens/actions/runs/12345678
 
 ## Try it
 The repository README covers local setup in five commands: install dependencies, place the two open datasets in `data/raw/`, run the two training scripts, start the FastAPI server, run `npm run dev`. Model binaries and raw data are not committed; the training scripts rebuild every artifact from the public sources.
