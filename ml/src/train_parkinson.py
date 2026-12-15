@@ -14,6 +14,7 @@ Protocol
     metrics.json      - LOSO metrics + confusion matrix + per-fold scores
     reference.json    - per-class feature percentiles for the UI
     feature_importance.json - standardised LR coefficients / permutation importance
+    samples.json      - downsampled demo traces for /api/spiral/sample
 """
 from __future__ import annotations
 
@@ -48,7 +49,12 @@ from ml.src.config import (  # noqa: E402
     RANDOM_STATE,
     STATIC_SPIRAL,
 )
-from ml.src.parkinson import FEATURE_GROUPS, FEATURE_NAMES, build_feature_table  # noqa: E402
+from ml.src.parkinson import (  # noqa: E402
+    FEATURE_GROUPS,
+    FEATURE_NAMES,
+    build_feature_table,
+    build_samples,
+)
 
 
 def _fit_pipeline(model, X: np.ndarray) -> Pipeline:
@@ -259,6 +265,16 @@ def main() -> None:
     )
     (PARKINSON_MODEL_DIR / "reference.json").write_text(
         json.dumps(reference_distributions(table), indent=2), encoding="utf-8"
+    )
+
+    # Pre-baked demo traces for /api/spiral/sample (keeps the raw UCI archive
+    # out of the deployed runtime bundle and avoids empty-sample 404s).
+    samples = build_samples(PARKINSON_RAW)
+    (PARKINSON_MODEL_DIR / "samples.json").write_text(
+        json.dumps(samples, separators=(",", ":")), encoding="utf-8"
+    )
+    print(
+        f"Demo samples: {len(samples['pd'])} PD, {len(samples['control'])} control"
     )
 
     print(f"\nArtifacts written to {PARKINSON_MODEL_DIR}")

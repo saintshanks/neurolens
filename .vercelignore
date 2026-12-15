@@ -1,0 +1,13 @@
+# Keep the FastAPI serverless bundle lean (repo root = backend Vercel project).
+# The API only needs backend/, ml/ and the small trained artifacts.
+.venv/
+.vercel/
+frontend/
+docs/
+data/raw/
+data/external/
+data/processed/parkinson_features.csv
+*.zip
+**/__pycache__/
+**/*.pyc
+tmp/

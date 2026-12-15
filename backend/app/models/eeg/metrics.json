@@ -1,0 +1,1494 @@
+{
+  "logistic_regression": {
+    "n_subjects": 121,
+    "n_adhd": 61,
+    "n_control": 60,
+    "accuracy": 0.6776859504132231,
+    "balanced_accuracy": 0.6775956284153005,
+    "sensitivity": 0.6885245901639344,
+    "specificity": 0.6666666666666666,
+    "f1": 0.6829268292682927,
+    "roc_auc": 0.6808743169398908,
+    "pr_auc": 0.6665527072206318,
+    "confusion_matrix": {
+      "tn": 40,
+      "fp": 20,
+      "fn": 19,
+      "tp": 42
+    },
+    "folds": [
+      {
+        "subject": "v107",
+        "y_true": 0,
+        "prob": 0.39043611745428214,
+        "correct": true
+      },
+      {
+        "subject": "v108",
+        "y_true": 0,
+        "prob": 0.22739098468400246,
+        "correct": true
+      },
+      {
+        "subject": "v109",
+        "y_true": 0,
+        "prob": 0.0028091554547852917,
+        "correct": true
+      },
+      {
+        "subject": "v10p",
+        "y_true": 1,
+        "prob": 0.4123082218082027,
+        "correct": false
+      },
+      {
+        "subject": "v110",
+        "y_true": 0,
+        "prob": 0.004100672015858659,
+        "correct": true
+      },
+      {
+        "subject": "v111",
+        "y_true": 0,
+        "prob": 0.6956435959520074,
+        "correct": false
+      },
+      {
+        "subject": "v112",
+        "y_true": 0,
+        "prob": 0.40078433692396515,
+        "correct": true
+      },
+      {
+        "subject": "v113",
+        "y_true": 0,
+        "prob": 0.4865095680133052,
+        "correct": true
+      },
+      {
+        "subject": "v114",
+        "y_true": 0,
+        "prob": 0.22820980379665476,
+        "correct": true
+      },
+      {
+        "subject": "v115",
+        "y_true": 0,
+        "prob": 0.26890128700705257,
+        "correct": true
+      },
+      {
+        "subject": "v116",
+        "y_true": 0,
+        "prob": 0.013112612953661638,
+        "correct": true
+      },
+      {
+        "subject": "v117",
+        "y_true": 0,
+        "prob": 0.17344868835795788,
+        "correct": true
+      },
+      {
+        "subject": "v118",
+        "y_true": 0,
+        "prob": 0.03420174219904415,
+        "correct": true
+      },
+      {
+        "subject": "v120",
+        "y_true": 0,
+        "prob": 0.13608935694089655,
+        "correct": true
+      },
+      {
+        "subject": "v121",
+        "y_true": 0,
+        "prob": 0.3121099151360165,
+        "correct": true
+      },
+      {
+        "subject": "v123",
+        "y_true": 0,
+        "prob": 0.17708658169737224,
+        "correct": true
+      },
+      {
+        "subject": "v125",
+        "y_true": 0,
+        "prob": 0.4031616248182405,
+        "correct": true
+      },
+      {
+        "subject": "v127",
+        "y_true": 0,
+        "prob": 0.12391078662522205,
+        "correct": true
+      },
+      {
+        "subject": "v129",
+        "y_true": 0,
+        "prob": 0.06204026566933437,
+        "correct": true
+      },
+      {
+        "subject": "v12p",
+        "y_true": 1,
+        "prob": 0.24503073070417794,
+        "correct": false
+      },
+      {
+        "subject": "v131",
+        "y_true": 0,
+        "prob": 0.42729152989712466,
+        "correct": true
+      },
+      {
+        "subject": "v133",
+        "y_true": 0,
+        "prob": 0.48133441533255517,
+        "correct": true
+      },
+      {
+        "subject": "v134",
+        "y_true": 0,
+        "prob": 0.5900993073101157,
+        "correct": false
+      },
+      {
+        "subject": "v138",
+        "y_true": 0,
+        "prob": 0.3369253461101612,
+        "correct": true
+      },
+      {
+        "subject": "v140",
+        "y_true": 0,
+        "prob": 0.5854587950347481,
+        "correct": false
+      },
+      {
+        "subject": "v143",
+        "y_true": 0,
+        "prob": 0.2624965526415563,
+        "correct": true
+      },
+      {
+        "subject": "v147",
+        "y_true": 0,
+        "prob": 0.14946701787219305,
+        "correct": true
+      },
+      {
+        "subject": "v149",
+        "y_true": 0,
+        "prob": 0.43435907511160166,
+        "correct": true
+      },
+      {
+        "subject": "v14p",
+        "y_true": 1,
+        "prob": 0.16123043165006512,
+        "correct": false
+      },
+      {
+        "subject": "v151",
+        "y_true": 0,
+        "prob": 0.3855129635158504,
+        "correct": true
+      },
+      {
+        "subject": "v15p",
+        "y_true": 1,
+        "prob": 0.33042875908078545,
+        "correct": false
+      },
+      {
+        "subject": "v173",
+        "y_true": 1,
+        "prob": 0.4285001498285151,
+        "correct": false
+      },
+      {
+        "subject": "v177",
+        "y_true": 1,
+        "prob": 0.6320460414993999,
+        "correct": true
+      },
+      {
+        "subject": "v179",
+        "y_true": 1,
+        "prob": 0.9497382450988682,
+        "correct": true
+      },
+      {
+        "subject": "v181",
+        "y_true": 1,
+        "prob": 0.2523331610201604,
+        "correct": false
+      },
+      {
+        "subject": "v183",
+        "y_true": 1,
+        "prob": 0.5663509656960344,
+        "correct": true
+      },
+      {
+        "subject": "v18p",
+        "y_true": 1,
+        "prob": 0.5526709097502802,
+        "correct": true
+      },
+      {
+        "subject": "v190",
+        "y_true": 1,
+        "prob": 0.7320816739143524,
+        "correct": true
+      },
+      {
+        "subject": "v196",
+        "y_true": 1,
+        "prob": 0.7508269458450549,
+        "correct": true
+      },
+      {
+        "subject": "v198",
+        "y_true": 1,
+        "prob": 0.6158730713980602,
+        "correct": true
+      },
+      {
+        "subject": "v19p",
+        "y_true": 1,
+        "prob": 0.13077223769113377,
+        "correct": false
+      },
+      {
+        "subject": "v1p",
+        "y_true": 1,
+        "prob": 0.5272298000481608,
+        "correct": true
+      },
+      {
+        "subject": "v200",
+        "y_true": 1,
+        "prob": 0.8622043498973853,
+        "correct": true
+      },
+      {
+        "subject": "v204",
+        "y_true": 1,
+        "prob": 0.5933170072647875,
+        "correct": true
+      },
+      {
+        "subject": "v206",
+        "y_true": 1,
+        "prob": 0.4412078618958186,
+        "correct": false
+      },
+      {
+        "subject": "v209",
+        "y_true": 1,
+        "prob": 0.8019092054927958,
+        "correct": true
+      },
+      {
+        "subject": "v20p",
+        "y_true": 1,
+        "prob": 0.30541387939079906,
+        "correct": false
+      },
+      {
+        "subject": "v213",
+        "y_true": 1,
+        "prob": 0.7426453143620791,
+        "correct": true
+      },
+      {
+        "subject": "v215",
+        "y_true": 1,
+        "prob": 0.7518380190766218,
+        "correct": true
+      },
+      {
+        "subject": "v219",
+        "y_true": 1,
+        "prob": 0.4295829120110731,
+        "correct": false
+      },
+      {
+        "subject": "v21p",
+        "y_true": 1,
+        "prob": 0.625382091506143,
+        "correct": true
+      },
+      {
+        "subject": "v227",
+        "y_true": 1,
+        "prob": 0.3776571798424345,
+        "correct": false
+      },
+      {
+        "subject": "v22p",
+        "y_true": 1,
+        "prob": 0.9358554683319876,
+        "correct": true
+      },
+      {
+        "subject": "v231",
+        "y_true": 1,
+        "prob": 0.5380740432091403,
+        "correct": true
+      },
+      {
+        "subject": "v234",
+        "y_true": 1,
+        "prob": 0.5845605825616162,
+        "correct": true
+      },
+      {
+        "subject": "v236",
+        "y_true": 1,
+        "prob": 0.6044442987520666,
+        "correct": true
+      },
+      {
+        "subject": "v238",
+        "y_true": 1,
+        "prob": 0.5451005797214618,
+        "correct": true
+      },
+      {
+        "subject": "v244",
+        "y_true": 1,
+        "prob": 0.6037126540864421,
+        "correct": true
+      },
+      {
+        "subject": "v246",
+        "y_true": 1,
+        "prob": 0.7710245855631987,
+        "correct": true
+      },
+      {
+        "subject": "v24p",
+        "y_true": 1,
+        "prob": 0.5802142329691428,
+        "correct": true
+      },
+      {
+        "subject": "v250",
+        "y_true": 1,
+        "prob": 0.6205589392021587,
+        "correct": true
+      },
+      {
+        "subject": "v254",
+        "y_true": 1,
+        "prob": 0.4855681496983792,
+        "correct": false
+      },
+      {
+        "subject": "v25p",
+        "y_true": 1,
+        "prob": 0.1880124805742601,
+        "correct": false
+      },
+      {
+        "subject": "v263",
+        "y_true": 1,
+        "prob": 0.8145305885246763,
+        "correct": true
+      },
+      {
+        "subject": "v265",
+        "y_true": 1,
+        "prob": 0.9162022454254242,
+        "correct": true
+      },
+      {
+        "subject": "v270",
+        "y_true": 1,
+        "prob": 0.35612699171097784,
+        "correct": false
+      },
+      {
+        "subject": "v274",
+        "y_true": 1,
+        "prob": 0.8036628291854633,
+        "correct": true
+      },
+      {
+        "subject": "v279",
+        "y_true": 1,
+        "prob": 0.5889576281087553,
+        "correct": true
+      },
+      {
+        "subject": "v27p",
+        "y_true": 1,
+        "prob": 0.5155543146683609,
+        "correct": true
+      },
+      {
+        "subject": "v284",
+        "y_true": 1,
+        "prob": 0.8621344161969732,
+        "correct": true
+      },
+      {
+        "subject": "v286",
+        "y_true": 1,
+        "prob": 0.8637536564874846,
+        "correct": true
+      },
+      {
+        "subject": "v288",
+        "y_true": 1,
+        "prob": 0.7720308659423472,
+        "correct": true
+      },
+      {
+        "subject": "v28p",
+        "y_true": 1,
+        "prob": 0.6309426771129947,
+        "correct": true
+      },
+      {
+        "subject": "v297",
+        "y_true": 0,
+        "prob": 0.6712283879519942,
+        "correct": false
+      },
+      {
+        "subject": "v298",
+        "y_true": 0,
+        "prob": 0.49347653358565047,
+        "correct": true
+      },
+      {
+        "subject": "v299",
+        "y_true": 0,
+        "prob": 0.8702779843802508,
+        "correct": false
+      },
+      {
+        "subject": "v29p",
+        "y_true": 1,
+        "prob": 0.2353095687470098,
+        "correct": false
+      },
+      {
+        "subject": "v300",
+        "y_true": 0,
+        "prob": 0.16231279460816603,
+        "correct": true
+      },
+      {
+        "subject": "v302",
+        "y_true": 0,
+        "prob": 0.7514332481492684,
+        "correct": false
+      },
+      {
+        "subject": "v303",
+        "y_true": 0,
+        "prob": 0.6892085343578095,
+        "correct": false
+      },
+      {
+        "subject": "v304",
+        "y_true": 0,
+        "prob": 0.6213035861546611,
+        "correct": false
+      },
+      {
+        "subject": "v305",
+        "y_true": 0,
+        "prob": 0.36860280337286117,
+        "correct": true
+      },
+      {
+        "subject": "v306",
+        "y_true": 0,
+        "prob": 0.4279237431964216,
+        "correct": true
+      },
+      {
+        "subject": "v307",
+        "y_true": 0,
+        "prob": 0.7923295082163355,
+        "correct": false
+      },
+      {
+        "subject": "v308",
+        "y_true": 0,
+        "prob": 0.4114006352431855,
+        "correct": true
+      },
+      {
+        "subject": "v309",
+        "y_true": 0,
+        "prob": 0.25969935238685043,
+        "correct": true
+      },
+      {
+        "subject": "v30p",
+        "y_true": 1,
+        "prob": 0.6273155635453903,
+        "correct": true
+      },
+      {
+        "subject": "v310",
+        "y_true": 0,
+        "prob": 0.3958209600594318,
+        "correct": true
+      },
+      {
+        "subject": "v31p",
+        "y_true": 1,
+        "prob": 0.9596683426744633,
+        "correct": true
+      },
+      {
+        "subject": "v32p",
+        "y_true": 1,
+        "prob": 0.8598500991329386,
+        "correct": true
+      },
+      {
+        "subject": "v33p",
+        "y_true": 1,
+        "prob": 0.6081509898757078,
+        "correct": true
+      },
+      {
+        "subject": "v34p",
+        "y_true": 1,
+        "prob": 0.6540183808852382,
+        "correct": true
+      },
+      {
+        "subject": "v35p",
+        "y_true": 1,
+        "prob": 0.5791862697176502,
+        "correct": true
+      },
+      {
+        "subject": "v36p",
+        "y_true": 1,
+        "prob": 0.737244001872548,
+        "correct": true
+      },
+      {
+        "subject": "v37p",
+        "y_true": 1,
+        "prob": 0.8811973012851532,
+        "correct": true
+      },
+      {
+        "subject": "v38p",
+        "y_true": 1,
+        "prob": 0.6720777238407389,
+        "correct": true
+      },
+      {
+        "subject": "v39p",
+        "y_true": 1,
+        "prob": 0.3510801887358161,
+        "correct": false
+      },
+      {
+        "subject": "v3p",
+        "y_true": 1,
+        "prob": 0.043621550548335025,
+        "correct": false
+      },
+      {
+        "subject": "v40p",
+        "y_true": 1,
+        "prob": 0.4464468054699316,
+        "correct": false
+      },
+      {
+        "subject": "v41p",
+        "y_true": 0,
+        "prob": 0.4764360679972829,
+        "correct": true
+      },
+      {
+        "subject": "v42p",
+        "y_true": 0,
+        "prob": 0.19500333517188767,
+        "correct": true
+      },
+      {
+        "subject": "v43p",
+        "y_true": 0,
+        "prob": 0.3433592870261955,
+        "correct": true
+      },
+      {
+        "subject": "v44p",
+        "y_true": 0,
+        "prob": 0.7396454380592224,
+        "correct": false
+      },
+      {
+        "subject": "v45p",
+        "y_true": 0,
+        "prob": 0.8923462761725466,
+        "correct": false
+      },
+      {
+        "subject": "v46p",
+        "y_true": 0,
+        "prob": 0.4295945957135563,
+        "correct": true
+      },
+      {
+        "subject": "v47p",
+        "y_true": 0,
+        "prob": 0.23369526470302793,
+        "correct": true
+      },
+      {
+        "subject": "v48p",
+        "y_true": 0,
+        "prob": 0.09265175076041052,
+        "correct": true
+      },
+      {
+        "subject": "v49p",
+        "y_true": 0,
+        "prob": 0.7035371697467697,
+        "correct": false
+      },
+      {
+        "subject": "v50p",
+        "y_true": 0,
+        "prob": 0.8043500683827639,
+        "correct": false
+      },
+      {
+        "subject": "v51p",
+        "y_true": 0,
+        "prob": 0.8069233724304532,
+        "correct": false
+      },
+      {
+        "subject": "v52p",
+        "y_true": 0,
+        "prob": 0.5722759194684441,
+        "correct": false
+      },
+      {
+        "subject": "v53p",
+        "y_true": 0,
+        "prob": 0.49819677304395454,
+        "correct": true
+      },
+      {
+        "subject": "v54p",
+        "y_true": 0,
+        "prob": 0.3154163809556817,
+        "correct": true
+      },
+      {
+        "subject": "v55p",
+        "y_true": 0,
+        "prob": 0.3920478833388893,
+        "correct": true
+      },
+      {
+        "subject": "v56p",
+        "y_true": 0,
+        "prob": 0.8668082026348098,
+        "correct": false
+      },
+      {
+        "subject": "v57p",
+        "y_true": 0,
+        "prob": 0.8493633353764511,
+        "correct": false
+      },
+      {
+        "subject": "v58p",
+        "y_true": 0,
+        "prob": 0.5232069541647062,
+        "correct": false
+      },
+      {
+        "subject": "v59p",
+        "y_true": 0,
+        "prob": 0.7422614495152428,
+        "correct": false
+      },
+      {
+        "subject": "v60p",
+        "y_true": 0,
+        "prob": 0.5149159124642483,
+        "correct": false
+      },
+      {
+        "subject": "v6p",
+        "y_true": 1,
+        "prob": 0.34584197874563555,
+        "correct": false
+      },
+      {
+        "subject": "v8p",
+        "y_true": 1,
+        "prob": 0.7180020770286253,
+        "correct": true
+      }
+    ]
+  },
+  "hist_gradient_boosting": {
+    "n_subjects": 121,
+    "n_adhd": 61,
+    "n_control": 60,
+    "accuracy": 0.628099173553719,
+    "balanced_accuracy": 0.6280054644808744,
+    "sensitivity": 0.639344262295082,
+    "specificity": 0.6166666666666667,
+    "f1": 0.6341463414634146,
+    "roc_auc": 0.6784153005464482,
+    "pr_auc": 0.6548178612009778,
+    "confusion_matrix": {
+      "tn": 37,
+      "fp": 23,
+      "fn": 22,
+      "tp": 39
+    },
+    "folds": [
+      {
+        "subject": "v107",
+        "y_true": 0,
+        "prob": 0.1831444998812023,
+        "correct": true
+      },
+      {
+        "subject": "v108",
+        "y_true": 0,
+        "prob": 0.014206782191490866,
+        "correct": true
+      },
+      {
+        "subject": "v109",
+        "y_true": 0,
+        "prob": 0.014451759548844596,
+        "correct": true
+      },
+      {
+        "subject": "v10p",
+        "y_true": 1,
+        "prob": 0.23152470032777675,
+        "correct": false
+      },
+      {
+        "subject": "v110",
+        "y_true": 0,
+        "prob": 0.0074125995856038915,
+        "correct": true
+      },
+      {
+        "subject": "v111",
+        "y_true": 0,
+        "prob": 0.7879865245390051,
+        "correct": false
+      },
+      {
+        "subject": "v112",
+        "y_true": 0,
+        "prob": 0.0050460729164873265,
+        "correct": true
+      },
+      {
+        "subject": "v113",
+        "y_true": 0,
+        "prob": 0.4211907302039549,
+        "correct": true
+      },
+      {
+        "subject": "v114",
+        "y_true": 0,
+        "prob": 0.07541486652376177,
+        "correct": true
+      },
+      {
+        "subject": "v115",
+        "y_true": 0,
+        "prob": 0.025869167061521554,
+        "correct": true
+      },
+      {
+        "subject": "v116",
+        "y_true": 0,
+        "prob": 0.006936044703270524,
+        "correct": true
+      },
+      {
+        "subject": "v117",
+        "y_true": 0,
+        "prob": 0.011341104032779022,
+        "correct": true
+      },
+      {
+        "subject": "v118",
+        "y_true": 0,
+        "prob": 0.005419637420181889,
+        "correct": true
+      },
+      {
+        "subject": "v120",
+        "y_true": 0,
+        "prob": 0.042832096083096675,
+        "correct": true
+      },
+      {
+        "subject": "v121",
+        "y_true": 0,
+        "prob": 0.1952116998723038,
+        "correct": true
+      },
+      {
+        "subject": "v123",
+        "y_true": 0,
+        "prob": 0.6127936977021957,
+        "correct": false
+      },
+      {
+        "subject": "v125",
+        "y_true": 0,
+        "prob": 0.4218678135509806,
+        "correct": true
+      },
+      {
+        "subject": "v127",
+        "y_true": 0,
+        "prob": 0.0787572939629021,
+        "correct": true
+      },
+      {
+        "subject": "v129",
+        "y_true": 0,
+        "prob": 0.01048098361229888,
+        "correct": true
+      },
+      {
+        "subject": "v12p",
+        "y_true": 1,
+        "prob": 0.8102930513118987,
+        "correct": true
+      },
+      {
+        "subject": "v131",
+        "y_true": 0,
+        "prob": 0.33240715321185293,
+        "correct": true
+      },
+      {
+        "subject": "v133",
+        "y_true": 0,
+        "prob": 0.6555602962451885,
+        "correct": false
+      },
+      {
+        "subject": "v134",
+        "y_true": 0,
+        "prob": 0.9054389265247849,
+        "correct": false
+      },
+      {
+        "subject": "v138",
+        "y_true": 0,
+        "prob": 0.004122594417083088,
+        "correct": true
+      },
+      {
+        "subject": "v140",
+        "y_true": 0,
+        "prob": 0.9373527609849409,
+        "correct": false
+      },
+      {
+        "subject": "v143",
+        "y_true": 0,
+        "prob": 0.2033377673757934,
+        "correct": true
+      },
+      {
+        "subject": "v147",
+        "y_true": 0,
+        "prob": 0.03440048431331832,
+        "correct": true
+      },
+      {
+        "subject": "v149",
+        "y_true": 0,
+        "prob": 0.9166052511695664,
+        "correct": false
+      },
+      {
+        "subject": "v14p",
+        "y_true": 1,
+        "prob": 0.3946570484205098,
+        "correct": false
+      },
+      {
+        "subject": "v151",
+        "y_true": 0,
+        "prob": 0.032630832284624635,
+        "correct": true
+      },
+      {
+        "subject": "v15p",
+        "y_true": 1,
+        "prob": 0.898016045677014,
+        "correct": true
+      },
+      {
+        "subject": "v173",
+        "y_true": 1,
+        "prob": 0.1995818477684421,
+        "correct": false
+      },
+      {
+        "subject": "v177",
+        "y_true": 1,
+        "prob": 0.4250712251023828,
+        "correct": false
+      },
+      {
+        "subject": "v179",
+        "y_true": 1,
+        "prob": 0.9920914004213559,
+        "correct": true
+      },
+      {
+        "subject": "v181",
+        "y_true": 1,
+        "prob": 0.3139382584803108,
+        "correct": false
+      },
+      {
+        "subject": "v183",
+        "y_true": 1,
+        "prob": 0.05705668665373078,
+        "correct": false
+      },
+      {
+        "subject": "v18p",
+        "y_true": 1,
+        "prob": 0.9673305748444382,
+        "correct": true
+      },
+      {
+        "subject": "v190",
+        "y_true": 1,
+        "prob": 0.4600745050084572,
+        "correct": false
+      },
+      {
+        "subject": "v196",
+        "y_true": 1,
+        "prob": 0.9561026268727228,
+        "correct": true
+      },
+      {
+        "subject": "v198",
+        "y_true": 1,
+        "prob": 0.921350033185505,
+        "correct": true
+      },
+      {
+        "subject": "v19p",
+        "y_true": 1,
+        "prob": 0.20567777146115618,
+        "correct": false
+      },
+      {
+        "subject": "v1p",
+        "y_true": 1,
+        "prob": 0.4230514518785966,
+        "correct": false
+      },
+      {
+        "subject": "v200",
+        "y_true": 1,
+        "prob": 0.965684156140201,
+        "correct": true
+      },
+      {
+        "subject": "v204",
+        "y_true": 1,
+        "prob": 0.868801241587944,
+        "correct": true
+      },
+      {
+        "subject": "v206",
+        "y_true": 1,
+        "prob": 0.7789807268950912,
+        "correct": true
+      },
+      {
+        "subject": "v209",
+        "y_true": 1,
+        "prob": 0.9902078663314592,
+        "correct": true
+      },
+      {
+        "subject": "v20p",
+        "y_true": 1,
+        "prob": 0.7262869812810452,
+        "correct": true
+      },
+      {
+        "subject": "v213",
+        "y_true": 1,
+        "prob": 0.9604108362189034,
+        "correct": true
+      },
+      {
+        "subject": "v215",
+        "y_true": 1,
+        "prob": 0.023852477036890748,
+        "correct": false
+      },
+      {
+        "subject": "v219",
+        "y_true": 1,
+        "prob": 0.2819383316778617,
+        "correct": false
+      },
+      {
+        "subject": "v21p",
+        "y_true": 1,
+        "prob": 0.4371290657510923,
+        "correct": false
+      },
+      {
+        "subject": "v227",
+        "y_true": 1,
+        "prob": 0.03384763122081562,
+        "correct": false
+      },
+      {
+        "subject": "v22p",
+        "y_true": 1,
+        "prob": 0.4021424924144093,
+        "correct": false
+      },
+      {
+        "subject": "v231",
+        "y_true": 1,
+        "prob": 0.4676322801946671,
+        "correct": false
+      },
+      {
+        "subject": "v234",
+        "y_true": 1,
+        "prob": 0.7734992453618676,
+        "correct": true
+      },
+      {
+        "subject": "v236",
+        "y_true": 1,
+        "prob": 0.39480341728762436,
+        "correct": false
+      },
+      {
+        "subject": "v238",
+        "y_true": 1,
+        "prob": 0.6498192469516376,
+        "correct": true
+      },
+      {
+        "subject": "v244",
+        "y_true": 1,
+        "prob": 0.950095067417642,
+        "correct": true
+      },
+      {
+        "subject": "v246",
+        "y_true": 1,
+        "prob": 0.9771402741516506,
+        "correct": true
+      },
+      {
+        "subject": "v24p",
+        "y_true": 1,
+        "prob": 0.5866506115530896,
+        "correct": true
+      },
+      {
+        "subject": "v250",
+        "y_true": 1,
+        "prob": 0.6531732993104414,
+        "correct": true
+      },
+      {
+        "subject": "v254",
+        "y_true": 1,
+        "prob": 0.6535626414984341,
+        "correct": true
+      },
+      {
+        "subject": "v25p",
+        "y_true": 1,
+        "prob": 0.6979651377401788,
+        "correct": true
+      },
+      {
+        "subject": "v263",
+        "y_true": 1,
+        "prob": 0.7687926062672221,
+        "correct": true
+      },
+      {
+        "subject": "v265",
+        "y_true": 1,
+        "prob": 0.7069119903193535,
+        "correct": true
+      },
+      {
+        "subject": "v270",
+        "y_true": 1,
+        "prob": 0.1179052894337088,
+        "correct": false
+      },
+      {
+        "subject": "v274",
+        "y_true": 1,
+        "prob": 0.9979464508927263,
+        "correct": true
+      },
+      {
+        "subject": "v279",
+        "y_true": 1,
+        "prob": 0.09054253747551806,
+        "correct": false
+      },
+      {
+        "subject": "v27p",
+        "y_true": 1,
+        "prob": 0.8755812025527839,
+        "correct": true
+      },
+      {
+        "subject": "v284",
+        "y_true": 1,
+        "prob": 0.9775589741290711,
+        "correct": true
+      },
+      {
+        "subject": "v286",
+        "y_true": 1,
+        "prob": 0.40475174761871857,
+        "correct": false
+      },
+      {
+        "subject": "v288",
+        "y_true": 1,
+        "prob": 0.6705089623085868,
+        "correct": true
+      },
+      {
+        "subject": "v28p",
+        "y_true": 1,
+        "prob": 0.9129381387302868,
+        "correct": true
+      },
+      {
+        "subject": "v297",
+        "y_true": 0,
+        "prob": 0.9599682911494397,
+        "correct": false
+      },
+      {
+        "subject": "v298",
+        "y_true": 0,
+        "prob": 0.9192514754822396,
+        "correct": false
+      },
+      {
+        "subject": "v299",
+        "y_true": 0,
+        "prob": 0.7371562729857509,
+        "correct": false
+      },
+      {
+        "subject": "v29p",
+        "y_true": 1,
+        "prob": 0.4731846670834306,
+        "correct": false
+      },
+      {
+        "subject": "v300",
+        "y_true": 0,
+        "prob": 0.16881535038110115,
+        "correct": true
+      },
+      {
+        "subject": "v302",
+        "y_true": 0,
+        "prob": 0.8297626528030287,
+        "correct": false
+      },
+      {
+        "subject": "v303",
+        "y_true": 0,
+        "prob": 0.9982228406541298,
+        "correct": false
+      },
+      {
+        "subject": "v304",
+        "y_true": 0,
+        "prob": 0.9725851368615995,
+        "correct": false
+      },
+      {
+        "subject": "v305",
+        "y_true": 0,
+        "prob": 0.8651664040884316,
+        "correct": false
+      },
+      {
+        "subject": "v306",
+        "y_true": 0,
+        "prob": 0.4811077693633267,
+        "correct": true
+      },
+      {
+        "subject": "v307",
+        "y_true": 0,
+        "prob": 0.8109945387363237,
+        "correct": false
+      },
+      {
+        "subject": "v308",
+        "y_true": 0,
+        "prob": 0.42530946510742407,
+        "correct": true
+      },
+      {
+        "subject": "v309",
+        "y_true": 0,
+        "prob": 0.7412340160209089,
+        "correct": false
+      },
+      {
+        "subject": "v30p",
+        "y_true": 1,
+        "prob": 0.7816186403276221,
+        "correct": true
+      },
+      {
+        "subject": "v310",
+        "y_true": 0,
+        "prob": 0.20882293275476013,
+        "correct": true
+      },
+      {
+        "subject": "v31p",
+        "y_true": 1,
+        "prob": 0.9953869236524815,
+        "correct": true
+      },
+      {
+        "subject": "v32p",
+        "y_true": 1,
+        "prob": 0.8723764090415977,
+        "correct": true
+      },
+      {
+        "subject": "v33p",
+        "y_true": 1,
+        "prob": 0.5346019070432106,
+        "correct": true
+      },
+      {
+        "subject": "v34p",
+        "y_true": 1,
+        "prob": 0.8675756633760192,
+        "correct": true
+      },
+      {
+        "subject": "v35p",
+        "y_true": 1,
+        "prob": 0.9061354191848683,
+        "correct": true
+      },
+      {
+        "subject": "v36p",
+        "y_true": 1,
+        "prob": 0.5655081850151018,
+        "correct": true
+      },
+      {
+        "subject": "v37p",
+        "y_true": 1,
+        "prob": 0.9943439863061274,
+        "correct": true
+      },
+      {
+        "subject": "v38p",
+        "y_true": 1,
+        "prob": 0.975405957800982,
+        "correct": true
+      },
+      {
+        "subject": "v39p",
+        "y_true": 1,
+        "prob": 0.555741103559544,
+        "correct": true
+      },
+      {
+        "subject": "v3p",
+        "y_true": 1,
+        "prob": 0.012879668108001471,
+        "correct": false
+      },
+      {
+        "subject": "v40p",
+        "y_true": 1,
+        "prob": 0.9524102039037483,
+        "correct": true
+      },
+      {
+        "subject": "v41p",
+        "y_true": 0,
+        "prob": 0.18757475571095084,
+        "correct": true
+      },
+      {
+        "subject": "v42p",
+        "y_true": 0,
+        "prob": 0.2638742561354398,
+        "correct": true
+      },
+      {
+        "subject": "v43p",
+        "y_true": 0,
+        "prob": 0.09815209125010727,
+        "correct": true
+      },
+      {
+        "subject": "v44p",
+        "y_true": 0,
+        "prob": 0.9343077511574274,
+        "correct": false
+      },
+      {
+        "subject": "v45p",
+        "y_true": 0,
+        "prob": 0.9306035486232892,
+        "correct": false
+      },
+      {
+        "subject": "v46p",
+        "y_true": 0,
+        "prob": 0.6532039730887955,
+        "correct": false
+      },
+      {
+        "subject": "v47p",
+        "y_true": 0,
+        "prob": 0.07728840183973022,
+        "correct": true
+      },
+      {
+        "subject": "v48p",
+        "y_true": 0,
+        "prob": 0.015519688345801688,
+        "correct": true
+      },
+      {
+        "subject": "v49p",
+        "y_true": 0,
+        "prob": 0.3560583801815459,
+        "correct": true
+      },
+      {
+        "subject": "v50p",
+        "y_true": 0,
+        "prob": 0.8750773377042134,
+        "correct": false
+      },
+      {
+        "subject": "v51p",
+        "y_true": 0,
+        "prob": 0.2316430465646642,
+        "correct": true
+      },
+      {
+        "subject": "v52p",
+        "y_true": 0,
+        "prob": 0.8020095755786691,
+        "correct": false
+      },
+      {
+        "subject": "v53p",
+        "y_true": 0,
+        "prob": 0.9033843222066676,
+        "correct": false
+      },
+      {
+        "subject": "v54p",
+        "y_true": 0,
+        "prob": 0.1640717441389293,
+        "correct": true
+      },
+      {
+        "subject": "v55p",
+        "y_true": 0,
+        "prob": 0.22287672089667865,
+        "correct": true
+      },
+      {
+        "subject": "v56p",
+        "y_true": 0,
+        "prob": 0.06447869710385477,
+        "correct": true
+      },
+      {
+        "subject": "v57p",
+        "y_true": 0,
+        "prob": 0.9393340649852598,
+        "correct": false
+      },
+      {
+        "subject": "v58p",
+        "y_true": 0,
+        "prob": 0.13941868364765156,
+        "correct": true
+      },
+      {
+        "subject": "v59p",
+        "y_true": 0,
+        "prob": 0.890610530860095,
+        "correct": false
+      },
+      {
+        "subject": "v60p",
+        "y_true": 0,
+        "prob": 0.053193270800593766,
+        "correct": true
+      },
+      {
+        "subject": "v6p",
+        "y_true": 1,
+        "prob": 0.075742624625304,
+        "correct": false
+      },
+      {
+        "subject": "v8p",
+        "y_true": 1,
+        "prob": 0.8750963296045908,
+        "correct": true
+      }
+    ]
+  }
+}

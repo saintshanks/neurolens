@@ -139,7 +139,7 @@ The four EEG demo subjects are real recordings from the cohort, chosen because t
 
 The app samples uniformly between the two recordings for a chosen label. These subjects are illustrative examples, not a performance estimate; the LOSO metrics in Section 2.4 are the estimate.
 
-The Spiral Lab demo samples are drawn at random from the full UCI archive (some subjects lack a usable Static Spiral Test and return 404); because they are random, a Parkinson's sample can score low. That is a true model miss, not an error, and is left visible.
+The Spiral Lab demo samples are pre-baked from every UCI recording that has a usable Static Spiral Test (61 Parkinson's, 15 control) and drawn uniformly at random. Because they are random, a Parkinson's sample can score low. That is a true model miss, not an error, and is left visible.
 
 ---
 
@@ -158,8 +158,8 @@ The Spiral Lab demo samples are drawn at random from the full UCI archive (some 
 
 ## 4. Reproducibility
 
-- Dependencies: `backend/requirements.txt` (fastapi, uvicorn, numpy, pandas, scipy, scikit-learn, joblib, python-multipart). Feature extraction uses `scipy.signal.welch`; MNE is not required.
-- Data: see `data/README.md`. Raw data and trained artifacts are gitignored.
+- Dependencies: `requirements.txt` (fastapi, uvicorn, numpy, pandas, scipy, scikit-learn, joblib). Feature extraction uses `scipy.signal.welch`; MNE is not required.
+- Data: see `data/README.md`. Raw data are gitignored; the small processed feature tables, trained artifacts and demo samples are committed so the API runs without retraining.
 - Training commands (from the repository root, Python 3.11):
   - `python -m ml.src.train_parkinson`
   - `python -m ml.src.train_eeg`
@@ -167,7 +167,7 @@ The Spiral Lab demo samples are drawn at random from the full UCI archive (some 
   - `python -m ml.src.audit_length_confound` reproduces the duration statistics and the 0.681 / 0.772 / 0.648 AUC comparison in Section 2.6.
 - Deterministic seed 42 for model fitting, data order and permutation importance.
 - Artifacts written:
-  - `backend/app/models/parkinson/{model.joblib,metrics.json,feature_importance.json,reference.json}`
+  - `backend/app/models/parkinson/{model.joblib,metrics.json,feature_importance.json,reference.json,samples.json}`
   - `backend/app/models/eeg/{model.joblib,metrics.json,coefficients.json,samples.json}`
   - `data/processed/{parkinson_features.csv,eeg_features.csv}`
-- The backend reads these artifacts at startup (`backend/app/main.py`). All numbers in the UI come from these artifacts or the live analysis endpoints; none are hard-coded into the model cards.
+- The backend loads these artifacts at import time (`backend/app/main.py`). All numbers in the UI come from these artifacts or the live analysis endpoints; none are hard-coded into the model cards.

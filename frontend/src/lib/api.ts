@@ -192,6 +192,8 @@ export type Health = {
 const BASE =
   (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://127.0.0.1:8000'
 
+const LOCAL_API = BASE.includes('127.0.0.1') || BASE.includes('localhost')
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response
   try {
@@ -202,7 +204,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     })
   } catch {
     throw new Error(
-      'The analysis API is unreachable. Start the backend on port 8000, then retry.',
+      LOCAL_API
+        ? 'The analysis API is unreachable. Start the backend on port 8000, then retry.'
+        : 'The analysis API is unreachable. Please try again in a moment.',
     )
   }
 

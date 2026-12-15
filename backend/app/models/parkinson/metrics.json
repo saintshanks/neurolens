@@ -1,0 +1,954 @@
+{
+  "logistic_regression": {
+    "n_subjects": 76,
+    "n_pd": 61,
+    "n_control": 15,
+    "accuracy": 0.881578947368421,
+    "balanced_accuracy": 0.8759562841530055,
+    "sensitivity": 0.8852459016393442,
+    "specificity": 0.8666666666666667,
+    "f1": 0.9230769230769231,
+    "roc_auc": 0.9224043715846995,
+    "pr_auc": 0.9781060562363955,
+    "confusion_matrix": {
+      "tn": 13,
+      "fp": 2,
+      "fn": 7,
+      "tp": 54
+    },
+    "folds": [
+      {
+        "subject": "C_0001",
+        "y_true": 0,
+        "prob": 0.007895778760634267,
+        "correct": 1
+      },
+      {
+        "subject": "C_0002",
+        "y_true": 0,
+        "prob": 0.012131020077981622,
+        "correct": 1
+      },
+      {
+        "subject": "C_0003",
+        "y_true": 0,
+        "prob": 0.07065078884095533,
+        "correct": 1
+      },
+      {
+        "subject": "C_0004",
+        "y_true": 0,
+        "prob": 0.06102232133435389,
+        "correct": 1
+      },
+      {
+        "subject": "C_0005",
+        "y_true": 0,
+        "prob": 0.022149279670671547,
+        "correct": 1
+      },
+      {
+        "subject": "C_0006",
+        "y_true": 0,
+        "prob": 0.10138834533442456,
+        "correct": 1
+      },
+      {
+        "subject": "C_0007",
+        "y_true": 0,
+        "prob": 0.04492730562060039,
+        "correct": 1
+      },
+      {
+        "subject": "C_0008",
+        "y_true": 0,
+        "prob": 0.06767623917762189,
+        "correct": 1
+      },
+      {
+        "subject": "C_0009",
+        "y_true": 0,
+        "prob": 0.2163711555640335,
+        "correct": 1
+      },
+      {
+        "subject": "C_0010",
+        "y_true": 0,
+        "prob": 0.1887367624131993,
+        "correct": 1
+      },
+      {
+        "subject": "C_0011",
+        "y_true": 0,
+        "prob": 0.23439582811830395,
+        "correct": 1
+      },
+      {
+        "subject": "C_0012",
+        "y_true": 0,
+        "prob": 0.319283471298747,
+        "correct": 1
+      },
+      {
+        "subject": "C_0013",
+        "y_true": 0,
+        "prob": 0.6697726886175784,
+        "correct": 0
+      },
+      {
+        "subject": "C_0014",
+        "y_true": 0,
+        "prob": 0.9666558271191206,
+        "correct": 0
+      },
+      {
+        "subject": "C_0015",
+        "y_true": 0,
+        "prob": 0.33379500754855895,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0001",
+        "y_true": 1,
+        "prob": 0.8607315396811203,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0002",
+        "y_true": 1,
+        "prob": 0.6848971865528064,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0003",
+        "y_true": 1,
+        "prob": 0.9642146516606569,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0004",
+        "y_true": 1,
+        "prob": 0.280429475942768,
+        "correct": 0
+      },
+      {
+        "subject": "H_P000-0007",
+        "y_true": 1,
+        "prob": 0.5409737916097812,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0008",
+        "y_true": 1,
+        "prob": 0.6648431857277914,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0011",
+        "y_true": 1,
+        "prob": 0.9998038990695384,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0012",
+        "y_true": 1,
+        "prob": 0.9998785243817884,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0013",
+        "y_true": 1,
+        "prob": 0.9995529198377157,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0014",
+        "y_true": 1,
+        "prob": 0.9933344567292987,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0015",
+        "y_true": 1,
+        "prob": 0.999560775731692,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0016",
+        "y_true": 1,
+        "prob": 0.9999858790220723,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0019",
+        "y_true": 1,
+        "prob": 0.8845646617196998,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0020",
+        "y_true": 1,
+        "prob": 0.9988118694219752,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0021",
+        "y_true": 1,
+        "prob": 0.9650312811159881,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0022",
+        "y_true": 1,
+        "prob": 0.9561047154776754,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0023",
+        "y_true": 1,
+        "prob": 0.7064259226035603,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0024",
+        "y_true": 1,
+        "prob": 0.25251987281174165,
+        "correct": 0
+      },
+      {
+        "subject": "H_P000-0025",
+        "y_true": 1,
+        "prob": 0.9211038953603148,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0029",
+        "y_true": 1,
+        "prob": 0.9997109005421242,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0030",
+        "y_true": 1,
+        "prob": 0.49099089964992426,
+        "correct": 0
+      },
+      {
+        "subject": "H_P000-0031",
+        "y_true": 1,
+        "prob": 0.46561211744983755,
+        "correct": 0
+      },
+      {
+        "subject": "H_P000-0032",
+        "y_true": 1,
+        "prob": 0.9812169510965363,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0033",
+        "y_true": 1,
+        "prob": 0.9071513127147576,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0034",
+        "y_true": 1,
+        "prob": 0.9997421657216806,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0035",
+        "y_true": 1,
+        "prob": 0.9999948216112682,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0036",
+        "y_true": 1,
+        "prob": 0.017826009834814697,
+        "correct": 0
+      },
+      {
+        "subject": "H_P000-0037",
+        "y_true": 1,
+        "prob": 0.9846110878972058,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0039",
+        "y_true": 1,
+        "prob": 0.9422167513991563,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0040",
+        "y_true": 1,
+        "prob": 0.9949888834555304,
+        "correct": 1
+      },
+      {
+        "subject": "H_p000-0010",
+        "y_true": 1,
+        "prob": 0.9989678767902309,
+        "correct": 1
+      },
+      {
+        "subject": "H_p000-0018",
+        "y_true": 1,
+        "prob": 0.611789581101307,
+        "correct": 1
+      },
+      {
+        "subject": "H_p000-0028",
+        "y_true": 1,
+        "prob": 0.83221603083561,
+        "correct": 1
+      },
+      {
+        "subject": "H_p000-0041",
+        "y_true": 1,
+        "prob": 0.9237750399226847,
+        "correct": 1
+      },
+      {
+        "subject": "H_p000-0042",
+        "y_true": 1,
+        "prob": 0.971176068973837,
+        "correct": 1
+      },
+      {
+        "subject": "H_p000-0043",
+        "y_true": 1,
+        "prob": 0.9997887682253537,
+        "correct": 1
+      },
+      {
+        "subject": "P_02100001",
+        "y_true": 1,
+        "prob": 0.9133478959792783,
+        "correct": 1
+      },
+      {
+        "subject": "P_02100002",
+        "y_true": 1,
+        "prob": 0.9466137054773716,
+        "correct": 1
+      },
+      {
+        "subject": "P_05060003",
+        "y_true": 1,
+        "prob": 0.9875295189217103,
+        "correct": 1
+      },
+      {
+        "subject": "P_05060004",
+        "y_true": 1,
+        "prob": 0.9779326902813962,
+        "correct": 1
+      },
+      {
+        "subject": "P_09100001",
+        "y_true": 1,
+        "prob": 0.9859247934009168,
+        "correct": 1
+      },
+      {
+        "subject": "P_09100003",
+        "y_true": 1,
+        "prob": 0.8249019279882889,
+        "correct": 1
+      },
+      {
+        "subject": "P_09100005",
+        "y_true": 1,
+        "prob": 0.9696225840975982,
+        "correct": 1
+      },
+      {
+        "subject": "P_11120003",
+        "y_true": 1,
+        "prob": 0.7243687682481165,
+        "correct": 1
+      },
+      {
+        "subject": "P_11120004",
+        "y_true": 1,
+        "prob": 0.943144042341091,
+        "correct": 1
+      },
+      {
+        "subject": "P_11120005",
+        "y_true": 1,
+        "prob": 0.7524563010649712,
+        "correct": 1
+      },
+      {
+        "subject": "P_12060001",
+        "y_true": 1,
+        "prob": 0.9983168428989105,
+        "correct": 1
+      },
+      {
+        "subject": "P_12060002",
+        "y_true": 1,
+        "prob": 0.9930493741405196,
+        "correct": 1
+      },
+      {
+        "subject": "P_16100003",
+        "y_true": 1,
+        "prob": 0.650083731013816,
+        "correct": 1
+      },
+      {
+        "subject": "P_16100004",
+        "y_true": 1,
+        "prob": 0.9260625935967818,
+        "correct": 1
+      },
+      {
+        "subject": "P_23100002",
+        "y_true": 1,
+        "prob": 0.05394505608213079,
+        "correct": 0
+      },
+      {
+        "subject": "P_23100003",
+        "y_true": 1,
+        "prob": 0.8223095765129002,
+        "correct": 1
+      },
+      {
+        "subject": "P_26060001",
+        "y_true": 1,
+        "prob": 0.994193780129966,
+        "correct": 1
+      },
+      {
+        "subject": "P_26060002",
+        "y_true": 1,
+        "prob": 0.9921160098593949,
+        "correct": 1
+      },
+      {
+        "subject": "P_26060003",
+        "y_true": 1,
+        "prob": 0.9471776781349562,
+        "correct": 1
+      },
+      {
+        "subject": "P_26060006",
+        "y_true": 1,
+        "prob": 0.9998757491093775,
+        "correct": 1
+      },
+      {
+        "subject": "P_26060007",
+        "y_true": 1,
+        "prob": 0.9139609707919417,
+        "correct": 1
+      },
+      {
+        "subject": "P_27110001",
+        "y_true": 1,
+        "prob": 0.9773416625038573,
+        "correct": 1
+      },
+      {
+        "subject": "P_27110003",
+        "y_true": 1,
+        "prob": 0.9992531597347808,
+        "correct": 1
+      },
+      {
+        "subject": "P_30100001",
+        "y_true": 1,
+        "prob": 0.6122285626932201,
+        "correct": 1
+      },
+      {
+        "subject": "P_30100002",
+        "y_true": 1,
+        "prob": 0.3205930322864718,
+        "correct": 0
+      }
+    ]
+  },
+  "hist_gradient_boosting": {
+    "n_subjects": 76,
+    "n_pd": 61,
+    "n_control": 15,
+    "accuracy": 0.881578947368421,
+    "balanced_accuracy": 0.8256830601092896,
+    "sensitivity": 0.9180327868852459,
+    "specificity": 0.7333333333333333,
+    "f1": 0.9256198347107438,
+    "roc_auc": 0.9234972677595629,
+    "pr_auc": 0.979619955808465,
+    "confusion_matrix": {
+      "tn": 11,
+      "fp": 4,
+      "fn": 5,
+      "tp": 56
+    },
+    "folds": [
+      {
+        "subject": "C_0001",
+        "y_true": 0,
+        "prob": 0.09001601013391095,
+        "correct": 1
+      },
+      {
+        "subject": "C_0002",
+        "y_true": 0,
+        "prob": 0.00460456641414199,
+        "correct": 1
+      },
+      {
+        "subject": "C_0003",
+        "y_true": 0,
+        "prob": 0.004388729175747193,
+        "correct": 1
+      },
+      {
+        "subject": "C_0004",
+        "y_true": 0,
+        "prob": 0.003399815327070494,
+        "correct": 1
+      },
+      {
+        "subject": "C_0005",
+        "y_true": 0,
+        "prob": 0.005217783447264358,
+        "correct": 1
+      },
+      {
+        "subject": "C_0006",
+        "y_true": 0,
+        "prob": 0.006703334095934397,
+        "correct": 1
+      },
+      {
+        "subject": "C_0007",
+        "y_true": 0,
+        "prob": 0.0027901886903584526,
+        "correct": 1
+      },
+      {
+        "subject": "C_0008",
+        "y_true": 0,
+        "prob": 0.002721553233255422,
+        "correct": 1
+      },
+      {
+        "subject": "C_0009",
+        "y_true": 0,
+        "prob": 0.011931994726381824,
+        "correct": 1
+      },
+      {
+        "subject": "C_0010",
+        "y_true": 0,
+        "prob": 0.004517219955945551,
+        "correct": 1
+      },
+      {
+        "subject": "C_0011",
+        "y_true": 0,
+        "prob": 0.913783368705209,
+        "correct": 0
+      },
+      {
+        "subject": "C_0012",
+        "y_true": 0,
+        "prob": 0.9886491215146755,
+        "correct": 0
+      },
+      {
+        "subject": "C_0013",
+        "y_true": 0,
+        "prob": 0.9997337156976505,
+        "correct": 0
+      },
+      {
+        "subject": "C_0014",
+        "y_true": 0,
+        "prob": 0.9923551038054346,
+        "correct": 0
+      },
+      {
+        "subject": "C_0015",
+        "y_true": 0,
+        "prob": 0.48099457244827903,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0001",
+        "y_true": 1,
+        "prob": 0.9804471793219833,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0002",
+        "y_true": 1,
+        "prob": 0.9941156585177253,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0003",
+        "y_true": 1,
+        "prob": 0.857299213054489,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0004",
+        "y_true": 1,
+        "prob": 0.34522706527617897,
+        "correct": 0
+      },
+      {
+        "subject": "H_P000-0007",
+        "y_true": 1,
+        "prob": 0.07532442275666863,
+        "correct": 0
+      },
+      {
+        "subject": "H_P000-0008",
+        "y_true": 1,
+        "prob": 0.90698332023655,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0011",
+        "y_true": 1,
+        "prob": 0.9999861962635479,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0012",
+        "y_true": 1,
+        "prob": 0.9999950878465769,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0013",
+        "y_true": 1,
+        "prob": 0.9996521341121,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0014",
+        "y_true": 1,
+        "prob": 0.9999617752580874,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0015",
+        "y_true": 1,
+        "prob": 0.9999987828982878,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0016",
+        "y_true": 1,
+        "prob": 0.9999934190743505,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0019",
+        "y_true": 1,
+        "prob": 0.9999958066806972,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0020",
+        "y_true": 1,
+        "prob": 0.9998696873522016,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0021",
+        "y_true": 1,
+        "prob": 0.9999128192449723,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0022",
+        "y_true": 1,
+        "prob": 0.9999848860163156,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0023",
+        "y_true": 1,
+        "prob": 0.998747766610412,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0024",
+        "y_true": 1,
+        "prob": 0.9999836940205782,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0025",
+        "y_true": 1,
+        "prob": 0.9996017076026963,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0029",
+        "y_true": 1,
+        "prob": 0.9999951856013143,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0030",
+        "y_true": 1,
+        "prob": 0.867324397310311,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0031",
+        "y_true": 1,
+        "prob": 0.22416442732089079,
+        "correct": 0
+      },
+      {
+        "subject": "H_P000-0032",
+        "y_true": 1,
+        "prob": 0.999878181723972,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0033",
+        "y_true": 1,
+        "prob": 0.9999884834179344,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0034",
+        "y_true": 1,
+        "prob": 0.9999046150692736,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0035",
+        "y_true": 1,
+        "prob": 0.9999751147378995,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0036",
+        "y_true": 1,
+        "prob": 0.9907209600236773,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0037",
+        "y_true": 1,
+        "prob": 0.9978190362524456,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0039",
+        "y_true": 1,
+        "prob": 0.9999154582496546,
+        "correct": 1
+      },
+      {
+        "subject": "H_P000-0040",
+        "y_true": 1,
+        "prob": 0.9576047691407977,
+        "correct": 1
+      },
+      {
+        "subject": "H_p000-0010",
+        "y_true": 1,
+        "prob": 0.9999792523035467,
+        "correct": 1
+      },
+      {
+        "subject": "H_p000-0018",
+        "y_true": 1,
+        "prob": 0.6921148149470587,
+        "correct": 1
+      },
+      {
+        "subject": "H_p000-0028",
+        "y_true": 1,
+        "prob": 0.9971615211657979,
+        "correct": 1
+      },
+      {
+        "subject": "H_p000-0041",
+        "y_true": 1,
+        "prob": 0.9999998340601377,
+        "correct": 1
+      },
+      {
+        "subject": "H_p000-0042",
+        "y_true": 1,
+        "prob": 0.9995096932121,
+        "correct": 1
+      },
+      {
+        "subject": "H_p000-0043",
+        "y_true": 1,
+        "prob": 0.9999156960604451,
+        "correct": 1
+      },
+      {
+        "subject": "P_02100001",
+        "y_true": 1,
+        "prob": 0.9999116000833946,
+        "correct": 1
+      },
+      {
+        "subject": "P_02100002",
+        "y_true": 1,
+        "prob": 0.9999960221530395,
+        "correct": 1
+      },
+      {
+        "subject": "P_05060003",
+        "y_true": 1,
+        "prob": 0.9294997602781179,
+        "correct": 1
+      },
+      {
+        "subject": "P_05060004",
+        "y_true": 1,
+        "prob": 0.9999846564836509,
+        "correct": 1
+      },
+      {
+        "subject": "P_09100001",
+        "y_true": 1,
+        "prob": 0.9999969706151958,
+        "correct": 1
+      },
+      {
+        "subject": "P_09100003",
+        "y_true": 1,
+        "prob": 0.9971305358336715,
+        "correct": 1
+      },
+      {
+        "subject": "P_09100005",
+        "y_true": 1,
+        "prob": 0.9999806020601477,
+        "correct": 1
+      },
+      {
+        "subject": "P_11120003",
+        "y_true": 1,
+        "prob": 0.08803014886270015,
+        "correct": 0
+      },
+      {
+        "subject": "P_11120004",
+        "y_true": 1,
+        "prob": 0.9999951740587967,
+        "correct": 1
+      },
+      {
+        "subject": "P_11120005",
+        "y_true": 1,
+        "prob": 0.9998757259676715,
+        "correct": 1
+      },
+      {
+        "subject": "P_12060001",
+        "y_true": 1,
+        "prob": 0.999969532199086,
+        "correct": 1
+      },
+      {
+        "subject": "P_12060002",
+        "y_true": 1,
+        "prob": 0.9999774739590807,
+        "correct": 1
+      },
+      {
+        "subject": "P_16100003",
+        "y_true": 1,
+        "prob": 0.9998964466059337,
+        "correct": 1
+      },
+      {
+        "subject": "P_16100004",
+        "y_true": 1,
+        "prob": 0.9999953347271381,
+        "correct": 1
+      },
+      {
+        "subject": "P_23100002",
+        "y_true": 1,
+        "prob": 0.8017689671208839,
+        "correct": 1
+      },
+      {
+        "subject": "P_23100003",
+        "y_true": 1,
+        "prob": 0.999976111127152,
+        "correct": 1
+      },
+      {
+        "subject": "P_26060001",
+        "y_true": 1,
+        "prob": 0.9997909752735099,
+        "correct": 1
+      },
+      {
+        "subject": "P_26060002",
+        "y_true": 1,
+        "prob": 0.9999726247726137,
+        "correct": 1
+      },
+      {
+        "subject": "P_26060003",
+        "y_true": 1,
+        "prob": 0.9999979223741948,
+        "correct": 1
+      },
+      {
+        "subject": "P_26060006",
+        "y_true": 1,
+        "prob": 0.9999914772165716,
+        "correct": 1
+      },
+      {
+        "subject": "P_26060007",
+        "y_true": 1,
+        "prob": 0.9999982331695623,
+        "correct": 1
+      },
+      {
+        "subject": "P_27110001",
+        "y_true": 1,
+        "prob": 0.9999796969690927,
+        "correct": 1
+      },
+      {
+        "subject": "P_27110003",
+        "y_true": 1,
+        "prob": 0.9995774641028065,
+        "correct": 1
+      },
+      {
+        "subject": "P_30100001",
+        "y_true": 1,
+        "prob": 0.9515223928537034,
+        "correct": 1
+      },
+      {
+        "subject": "P_30100002",
+        "y_true": 1,
+        "prob": 0.14366874115767522,
+        "correct": 0
+      }
+    ]
+  }
+}

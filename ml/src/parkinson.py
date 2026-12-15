@@ -84,6 +84,42 @@ def load_trajectory(path: Path) -> pd.DataFrame:
     return df
 
 
+def build_samples(root: Path, max_points: int = 1200) -> dict[str, list[dict]]:
+    """Pre-bake compact, downsampled demo traces for the web app.
+
+    The deployed API should not need the raw UCI archive at runtime, so every
+    recording with a usable Static Spiral Test is exported once as a
+    JSON-serialisable list of ``[x, y, t_ms, pressure]`` points. Recordings
+    without a static spiral are skipped so the demo never returns a 404.
+    """
+    samples: dict[str, list[dict]] = {"pd": [], "control": []}
+    for rec in discover_recordings(root):
+        try:
+            df = load_trajectory(rec.path)
+        except Exception:
+            continue
+        trial = df[df["testid"] == STATIC_SPIRAL].sort_values("time_ms")
+        if len(trial) < 50:
+            continue
+        t0 = float(trial["time_ms"].iloc[0])
+        step = max(len(trial) // max_points, 1)
+        points = []
+        for row in trial.iloc[::step].itertuples():
+            pressure = float(row.pressure)
+            points.append(
+                [
+                    round(float(row.x), 2),
+                    round(float(row.y), 2),
+                    round(float(row.time_ms) - t0, 1),
+                    round(pressure, 1) if np.isfinite(pressure) else None,
+                ]
+            )
+        samples["pd" if rec.label == 1 else "control"].append(
+            {"subject_id": rec.subject_id, "points": points}
+        )
+    return samples
+
+
 # ---------------------------------------------------------------------------
 # Feature extraction
 # ---------------------------------------------------------------------------

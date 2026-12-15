@@ -1,6 +1,6 @@
 # Data acquisition
 
-Source datasets are not committed to this repository (see `.gitignore`). Place them in `data/raw/` as described below. Training scripts write derived tables to `data/processed/` and model artifacts to `backend/app/models/`.
+Source datasets are not committed to this repository (see `.gitignore`). Place them in `data/raw/` as described below. Training scripts write derived tables to `data/processed/` and model artifacts to `backend/app/models/`. Those small derived outputs are committed, so the API and app run without downloading the raw sources; the raw data below are only needed to rebuild them.
 
 ```
 data/
@@ -33,6 +33,10 @@ Parkinson's patients and healthy controls, across Static Spiral, Dynamic Spiral 
 tests. The archive holds 77 subjects (62 Parkinson's, 15 control). `ml/src/parkinson.py`
 reads the Static Spiral Test (`testid == 0`); 76 subjects have one (61 Parkinson's, 15 control).
 One Parkinson's recording contains only a Stability Test and is excluded by the feature build.
+
+Training `python -m ml.src.train_parkinson` writes `data/processed/parkinson_features.csv`
+and `backend/app/models/parkinson/` artifacts, including `samples.json`: downsampled
+traces for all 76 subjects with a usable Static Spiral Test, served by `/api/spiral/sample`.
 
 License: CC BY 4.0. Citation: Isenkul, Sakar & Kursun (2013), UCI ML Repository,
 DOI 10.24432/C5Q01S.
@@ -69,9 +73,10 @@ IEEE DataPort, DOI 10.21227/rzfh-zn36.
 
 ## 3. Notes
 
-- `data/raw/`, `data/processed/` and `backend/app/models/` are gitignored apart from
-  `.gitkeep` files. Re-run `python -m ml.src.train_parkinson` and
-  `python -m ml.src.train_eeg` from the repository root after placing the data.
+- `data/raw/` is gitignored apart from `.gitkeep` files. The derived files in
+  `data/processed/` and `backend/app/models/` are committed; re-run
+  `python -m ml.src.train_parkinson` and `python -m ml.src.train_eeg` from the
+  repository root after placing the raw data to regenerate them.
 - The EEG feature build takes a few minutes (2-second epochs, Welch PSD on 19 channels,
   121 subjects). The Parkinson's build takes seconds.
 - The backend serves the EEG lab from the bundled cohort recordings by subject ID. No

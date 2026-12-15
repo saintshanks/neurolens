@@ -37,14 +37,15 @@ More in [`docs/screenshots/`](docs/screenshots) (method section and mobile layou
 ## Repository layout
 
 ```
-├── data/                # source + processed data (gitignored; see data/README.md)
+├── data/                # raw sources (gitignored) + processed feature tables (committed)
 ├── ml/
 │   └── src/             # feature extraction + LOSO training (Parkinson's and EEG)
 ├── backend/
-│   ├── app/             # FastAPI inference API (app/main.py)
-│   ├── app/models/      # trained artifacts (gitignored; rebuilt by training)
-│   └── requirements.txt
+│   └── app/             # FastAPI inference API (main.py) + committed model artifacts (models/)
 ├── frontend/            # React 19 + TypeScript + Vite + Tailwind CSS app
+├── requirements.txt     # API runtime dependencies (also installed by Vercel)
+├── main.py              # Vercel serverless entrypoint (re-exports backend.app.main:app)
+├── vercel.json
 ├── docs/                # methodology, Devpost draft, initial plan
 └── README.md
 ```
@@ -53,7 +54,7 @@ More in [`docs/screenshots/`](docs/screenshots) (method section and mobile layou
 
 ## Quick start
 
-Prerequisites: Python 3.11+, Node.js 20+, and the two source datasets (see [`data/README.md`](data/README.md)).
+Prerequisites: Python 3.11+, Node.js 20+. The trained artifacts, processed feature tables and demo samples are committed, so the app runs without downloading data. To retrain from scratch, also fetch the two source datasets (see [`data/README.md`](data/README.md)).
 
 1. Install Python dependencies:
 
@@ -61,15 +62,15 @@ Prerequisites: Python 3.11+, Node.js 20+, and the two source datasets (see [`dat
    python -m venv .venv
    .venv\Scripts\activate          # Windows PowerShell
    # source .venv/bin/activate     # macOS / Linux
-   pip install -r backend/requirements.txt
+   pip install -r requirements.txt
    ```
 
-2. Put the datasets in `data/raw/`:
+2. (Optional, only to regenerate artifacts) Put the datasets in `data/raw/`:
 
    - `data/raw/parkinsons_uci/` with `hw_dataset/`, `hw_drawings/`, `new_dataset/`, `readme.txt`
    - `data/raw/adhdata.csv` (267 MB)
 
-3. Train both models. This writes processed feature tables to `data/processed/` and artifacts to `backend/app/models/{parkinson,eeg}/`:
+3. (Optional) Retrain both models. This rewrites processed feature tables in `data/processed/` and artifacts in `backend/app/models/{parkinson,eeg}/`:
 
    ```
    python -m ml.src.train_parkinson

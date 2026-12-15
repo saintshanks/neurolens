@@ -5,26 +5,25 @@ __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
 
-# Data (large / licensed)
+# Data (large / licensed raw sources only)
+# Processed feature tables, trained models and demo samples ARE committed so the
+# API deploys without retraining; regenerate them with ml/src/train_*.py.
 data/raw/*
 !data/raw/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
 data/external/
-
-# Models (large binaries)
-backend/app/models/*
-!backend/app/models/.gitkeep
 
 # Node
 node_modules/
 frontend/dist/
 frontend/.vite/
 
-# Env & secrets
+# Env & secrets (frontend/.env.production holds only a public API URL)
 .env
 .env.local
 *.key
+
+# Vercel
+.vercel/
 
 # OS / editor
 .DS_Store
@@ -35,3 +34,5 @@ Thumbs.db
 # Scratch
 *.log
 tmp/
+
+.vercel

@@ -1,0 +1,10 @@
+# Runtime dependencies for the NeuroLens inference API (FastAPI).
+# Installed locally with: pip install -r requirements.txt
+# Also installed by Vercel when deploying the backend project from the repo root.
+fastapi>=0.115
+uvicorn[standard]>=0.30
+numpy>=1.26
+pandas>=2.2
+scipy>=1.13
+scikit-learn>=1.5
+joblib>=1.4

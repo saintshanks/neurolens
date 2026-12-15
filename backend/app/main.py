@@ -2,6 +2,7 @@
 
 Endpoints
 ---------
+GET  /                               service info
 GET  /api/health                     service + artifact status
 GET  /api/parkinson/model-card       validation metrics, model metadata, groups
 POST /api/spiral/analyze             analyse a drawn trajectory
@@ -14,14 +15,18 @@ POST /api/eeg/analyze                score one cohort recording by subject id
 from __future__ import annotations
 
 import json
+import os
 import sys
+import time
+from collections import defaultdict, deque
 from pathlib import Path
 from typing import Literal
 
 import numpy as np
 import pandas as pd
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -45,24 +50,124 @@ from ml.src.parkinson import (  # noqa: E402
 EEG_MODEL_DIR = MODELS_DIR / "eeg"
 EEG_FEATURES_CSV = DATA_PROCESSED / "eeg_features.csv"
 
-app = FastAPI(title="NeuroLens API", version="0.1.0")
+# CORS: comma-separated allow-list via env var. In production set ALLOWED_ORIGINS
+# to the deployed frontend origin(s); localhost Vite origins are the dev default.
+DEFAULT_ALLOWED_ORIGINS = "http://127.0.0.1:5173,http://localhost:5173"
+ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get("ALLOWED_ORIGINS", DEFAULT_ALLOWED_ORIGINS).split(",")
+    if origin.strip()
+]
+MAX_BODY_BYTES = int(os.environ.get("MAX_BODY_BYTES", "3000000"))
+RATE_LIMIT_PER_MINUTE = int(os.environ.get("RATE_LIMIT_PER_MINUTE", "120"))
+
+app = FastAPI(title="NeuroLens API", version="0.2.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # tighten before public deployment
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=ALLOWED_ORIGINS,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
+    max_age=600,
 )
+
+_RATE_WINDOW_S = 60.0
+_rate_hits: dict[str, deque[float]] = defaultdict(deque)
+
+
+def _client_ip(request: Request) -> str:
+    """Client IP, preferring the value added by the trusted proxy."""
+    trusted = request.headers.get("x-vercel-forwarded-for")
+    if trusted:
+        return trusted.split(",")[-1].strip()
+    forwarded = request.headers.get("x-forwarded-for")
+    if forwarded:
+        return forwarded.split(",")[-1].strip()
+    real_ip = request.headers.get("x-real-ip")
+    if real_ip:
+        return real_ip.strip()
+    return request.client.host if request.client else "unknown"
+
+
+def _guard_response(
+    request: Request,
+    status_code: int,
+    detail: str,
+    headers: dict[str, str] | None = None,
+) -> JSONResponse:
+    response = JSONResponse({"detail": detail}, status_code=status_code, headers=headers)
+    origin = request.headers.get("origin")
+    if origin and origin in ALLOWED_ORIGINS:
+        response.headers["Access-Control-Allow-Origin"] = origin
+        response.headers["Vary"] = "Origin"
+    return response
+
+
+def _rate_limited(request: Request) -> bool:
+    now = time.monotonic()
+    cutoff = now - _RATE_WINDOW_S
+    bucket = _rate_hits[_client_ip(request)]
+    while bucket and bucket[0] < cutoff:
+        bucket.popleft()
+    if len(bucket) >= RATE_LIMIT_PER_MINUTE:
+        return True
+    bucket.append(now)
+    if len(_rate_hits) > 4096:
+        for key in [k for k, q in _rate_hits.items() if not q or q[-1] < cutoff]:
+            _rate_hits.pop(key, None)
+    return False
+
+
+@app.middleware("http")
+async def security_middleware(request: Request, call_next):
+    """Security headers, request-size cap and per-IP rate limit for /api/*."""
+    content_length = request.headers.get("content-length")
+    if content_length:
+        try:
+            if int(content_length) > MAX_BODY_BYTES:
+                return _guard_response(request, 413, "Request body too large")
+        except ValueError:
+            pass
+
+    if request.url.path.startswith("/api/") and request.method != "OPTIONS":
+        if _rate_limited(request):
+            return _guard_response(
+                request,
+                429,
+                "Too many requests. Try again in a minute.",
+                headers={"Retry-After": "60"},
+            )
+
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
+    response.headers.setdefault(
+        "Permissions-Policy", "camera=(), microphone=(), geolocation=()"
+    )
+    if request.url.path.startswith("/api/"):
+        response.headers.setdefault("Cache-Control", "no-store")
+    return response
 
 # ---------------------------------------------------------------------------
 # Artifact loading
 # ---------------------------------------------------------------------------
 
 ARTIFACTS: dict = {}
+_LOADED = False
 
 
-@app.on_event("startup")
 def load_artifacts() -> None:
+    """Load committed model artifacts once per process.
+
+    Called at import time so serverless cold starts (where startup events are
+    not guaranteed to run) always serve with models ready.
+    """
+    global _LOADED
+    if _LOADED:
+        return
+    _LOADED = True
+
     model_path = PARKINSON_MODEL_DIR / "model.joblib"
     if model_path.exists():
         import joblib
@@ -80,6 +185,12 @@ def load_artifacts() -> None:
         print("[startup] Parkinson model loaded.")
     else:
         print("[startup] No Parkinson model found — run ml/src/train_parkinson.py")
+
+    spiral_samples_path = PARKINSON_MODEL_DIR / "samples.json"
+    if spiral_samples_path.exists():
+        ARTIFACTS["spiral_samples"] = json.loads(
+            spiral_samples_path.read_text(encoding="utf-8")
+        )
 
     eeg_model_path = EEG_MODEL_DIR / "model.joblib"
     if eeg_model_path.exists() and EEG_FEATURES_CSV.exists():
@@ -122,6 +233,12 @@ def load_artifacts() -> None:
         print("[startup] EEG model loaded.")
     else:
         print("[startup] No EEG model found — run ml.src.train_eeg")
+
+
+try:
+    load_artifacts()
+except Exception as exc:  # keep /api/health reachable to report broken artifacts
+    print(f"[startup] Artifact loading failed: {exc}")
 
 
 # ---------------------------------------------------------------------------
@@ -261,6 +378,26 @@ def _group_attribution(
 # Routes
 # ---------------------------------------------------------------------------
 
+@app.get("/")
+def root() -> dict:
+    return {
+        "name": "NeuroLens API",
+        "version": app.version,
+        "status": "ok",
+        "docs": "/docs",
+        "endpoints": [
+            "/api/health",
+            "/api/parkinson/model-card",
+            "/api/spiral/sample?label=pd|control",
+            "/api/spiral/analyze",
+            "/api/eeg/model-card",
+            "/api/eeg/sample?label=adhd|control",
+            "/api/eeg/analyze",
+        ],
+        "disclaimer": "Research screening aid only. Not a medical device and not a diagnosis.",
+    }
+
+
 @app.get("/api/health")
 def health() -> dict:
     return {
@@ -374,11 +511,27 @@ def analyze_spiral(req: SpiralRequest) -> dict:
 def spiral_sample(
     label: Literal["pd", "control"] = Query(..., description="pd or control")
 ) -> dict:
+    rng = np.random.default_rng()
+    pool = ARTIFACTS.get("spiral_samples", {}).get(label, [])
+    if pool:
+        item = pool[int(rng.integers(0, len(pool)))]
+        return {
+            "subject_id": item["subject_id"],
+            "label": label,
+            "points": [
+                {"x": p[0], "y": p[1], "t": p[2], "pressure": p[3]}
+                for p in item["points"]
+            ],
+        }
+
+    # Fallback for local development before samples.json is generated from the
+    # raw UCI archive.
+    if not PARKINSON_RAW.exists():
+        raise HTTPException(503, "Spiral sample archive not available")
     target = 1 if label == "pd" else 0
     recordings = [r for r in discover_recordings(PARKINSON_RAW) if r.label == target]
     if not recordings:
         raise HTTPException(404, "No recordings found")
-    rng = np.random.default_rng()
     rec = recordings[int(rng.integers(0, len(recordings)))]
     df = load_trajectory(rec.path)
     trial = df[df["testid"] == STATIC_SPIRAL].sort_values("time_ms")
