@@ -549,7 +549,7 @@ export function EegLab({ card, onNavigate }: Props) {
       </div>
 
       {analysis && sample ? (
-        <>
+        <div className="animate-rise">
           <div className="mt-4 grid gap-4 lg:grid-cols-12">
             <section className="rounded-[5px] border border-line bg-panel p-5 md:p-6 lg:col-span-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -626,7 +626,7 @@ export function EegLab({ card, onNavigate }: Props) {
             because it differs by cohort in this dataset. Demo recordings are real subjects
             from the Nasrabadi et al. (2020) open cohort (CC BY 4.0).
           </p>
-        </>
+        </div>
       ) : null}
     </main>
   )

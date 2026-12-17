@@ -2,6 +2,8 @@
 
 **An explainable, multimodal neurological screening lab. Built for the NeuroAI Hackathon 2026.**
 
+[Live demo](https://neurolens-livid.vercel.app) &nbsp;·&nbsp; [API](https://neurolens-api-beige.vercel.app) &nbsp;·&nbsp; [GitHub](https://github.com/saintshanks/neurolens)
+
 NeuroLens turns two kinds of biological signal into transparent, biomarker-level evidence instead of a black-box verdict. It pairs real machine learning with real neuroscience, and it is as explicit about what it cannot do as about what it can.
 
 | Lab | Input | What the model reads | Live validation (leave-one-subject-out) |

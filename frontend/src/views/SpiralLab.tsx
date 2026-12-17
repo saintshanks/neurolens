@@ -442,7 +442,7 @@ export function SpiralLab({ card, onNavigate }: Props) {
       </div>
 
       {analysis ? (
-        <>
+        <div className="animate-rise">
           <div className="mt-4 grid gap-4 lg:grid-cols-12">
             <section className="rounded-[5px] border border-line bg-panel p-5 md:p-6 lg:col-span-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -518,7 +518,7 @@ export function SpiralLab({ card, onNavigate }: Props) {
             reported as not measured. Demo samples are real recordings from the UCI
             Parkinson's spiral dataset.
           </p>
-        </>
+        </div>
       ) : null}
     </main>
   )
