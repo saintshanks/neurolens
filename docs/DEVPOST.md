@@ -1,6 +1,6 @@
 # Devpost Submission: NeuroLens
 
-> **Status:** Final draft, ready to paste. Only the GitHub, live demo and video links at the bottom remain to be filled in.
+> **Status:** Final, ready to submit. All links below are live; the captioned demo video is committed at `docs/NeuroLens-demo.mp4`.
 
 ## Project title
 **NeuroLens**
@@ -66,12 +66,12 @@ Arbitrary EEG upload with a proper reader and artifact-aware preprocessing; exte
 Python, scikit-learn, NumPy, SciPy, pandas, joblib, FastAPI, Uvicorn, React, TypeScript, Vite, Tailwind CSS, Recharts, Motion, Lucide, HTML Canvas and SVG.
 
 ## Supporting materials
-Screenshots of the home page, both labs, the attribution and signal-check views, the Method section and a 390 px mobile layout are in `docs/screenshots/` in the repository. Full feature definitions, equations and the confound audit are in `docs/METHODOLOGY.md`.
+Screenshots of the home page, both labs, the attribution and signal-check views, the Method section and a 390 px mobile layout are in `docs/screenshots/` in the repository. Full feature definitions, equations and the confound audit are in `docs/METHODOLOGY.md`. An 83-second captioned product walkthrough is at `docs/NeuroLens-demo.mp4`.
 
 ## Links
 - GitHub repository: https://github.com/saintshanks/neurolens
 - Live demo: https://neurolens-livid.vercel.app
-- Demo video: https://github.com/saintshanks/neurolens/actions/runs/12345678
+- Demo video: https://github.com/saintshanks/neurolens/blob/master/docs/NeuroLens-demo.mp4
 
 ## Try it
-The repository README covers local setup in five commands: install dependencies, place the two open datasets in `data/raw/`, run the two training scripts, start the FastAPI server, run `npm run dev`. Model binaries and raw data are not committed; the training scripts rebuild every artifact from the public sources.
+The repository README covers local setup in five commands: install dependencies, place the two open datasets in `data/raw/`, run the two training scripts, start the FastAPI server, run `npm run dev`. Trained model artifacts and processed feature tables are committed so the app runs without retraining; raw datasets are not committed. The training scripts rebuild every artifact from the public sources.

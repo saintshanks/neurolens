@@ -108,11 +108,28 @@ function App() {
 
   useEffect(() => {
     if (!pendingMethod || view !== 'home') return
-    const timer = window.setTimeout(() => {
-      scrollToMethod()
-      setPendingMethod(false)
-    }, 80)
-    return () => window.clearTimeout(timer)
+    let cancelled = false
+    let attempts = 0
+    let timer = 0
+    const tryScroll = () => {
+      if (cancelled) return
+      if (document.getElementById('method')) {
+        scrollToMethod()
+        setPendingMethod(false)
+        return
+      }
+      attempts += 1
+      if (attempts > 50) {
+        setPendingMethod(false)
+        return
+      }
+      timer = window.setTimeout(tryScroll, 50)
+    }
+    timer = window.setTimeout(tryScroll, 80)
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+    }
   }, [pendingMethod, view])
 
   const navigate = (next: View) => {

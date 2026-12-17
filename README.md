@@ -2,7 +2,7 @@
 
 **An explainable, multimodal neurological screening lab. Built for the NeuroAI Hackathon 2026.**
 
-[Live demo](https://neurolens-livid.vercel.app) &nbsp;·&nbsp; [API](https://neurolens-api-beige.vercel.app) &nbsp;·&nbsp; [GitHub](https://github.com/saintshanks/neurolens)
+[Live demo](https://neurolens-livid.vercel.app) &nbsp;·&nbsp; [Demo video](docs/NeuroLens-demo.mp4) &nbsp;·&nbsp; [API](https://neurolens-api-beige.vercel.app) &nbsp;·&nbsp; [GitHub](https://github.com/saintshanks/neurolens)
 
 NeuroLens turns two kinds of biological signal into transparent, biomarker-level evidence instead of a black-box verdict. It pairs real machine learning with real neuroscience, and it is as explicit about what it cannot do as about what it can.
 
@@ -19,7 +19,7 @@ NeuroLens turns two kinds of biological signal into transparent, biomarker-level
 
 | Home | Spiral Motor Lab |
 |---|---|
-| ![Home page](docs/screenshots/home.png) | ![Spiral Motor Lab with a loaded sample scored 99.9%](docs/screenshots/spiral-lab.png) |
+| ![Home page](docs/screenshots/home.png) | ![Spiral Motor Lab with a real UCI sample scored and explained](docs/screenshots/spiral-lab.png) |
 | **EEG Biomarker Lab** | **EEG attribution and signal checks** |
 | ![EEG Biomarker Lab with a sample recording loaded](docs/screenshots/eeg-lab.png) | ![EEG results with group attribution bars and signal checks](docs/screenshots/eeg-results.png) |
 
@@ -48,7 +48,7 @@ More in [`docs/screenshots/`](docs/screenshots) (method section and mobile layou
 ├── requirements.txt     # API runtime dependencies (also installed by Vercel)
 ├── main.py              # Vercel serverless entrypoint (re-exports backend.app.main:app)
 ├── vercel.json
-├── docs/                # methodology, Devpost draft, initial plan
+├── docs/                # methodology, Devpost submission text, initial plan, demo video, screenshots
 └── README.md
 ```
 
@@ -130,7 +130,7 @@ Two acquisition-timing features beat the physiological model, so they are exclud
 - **ML:** Python 3.11, scikit-learn, NumPy, SciPy, pandas, joblib (Welch PSD via `scipy.signal`; no deep learning, no MNE dependency for inference)
 - **Backend:** FastAPI, Uvicorn, Pydantic
 - **Frontend:** React 19, TypeScript, Vite, Tailwind CSS 4, Recharts, Motion, Lucide, custom SVG/Canvas visualisations
-- **Deployment target:** static frontend (Vercel/Netlify) + Python API (Render/Railway/Fly)
+- **Deployment:** Vercel (static frontend + Python serverless API)
 
 ---
 
@@ -142,7 +142,7 @@ Two acquisition-timing features beat the physiological model, so they are exclud
 - [x] Recording-length confound audit and exclusion
 - [x] FastAPI inference API: spiral + EEG analysis, model cards, samples, reference distributions
 - [x] Frontend: home, Spiral Motor Lab, EEG Biomarker Lab, model cards, disclaimers, mobile layout
-- [x] Public deployment (frontend + API) ? frontend at https://neurolens-livid.vercel.app, API at https://neurolens-api-beige.vercel.app
+- [x] Public deployment (frontend + API): frontend at https://neurolens-livid.vercel.app, API at https://neurolens-api-beige.vercel.app
 - [x] Demo video
 - [ ] Devpost submission
 
@@ -151,7 +151,7 @@ Two acquisition-timing features beat the physiological model, so they are exclud
 ## Documentation
 
 - [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md): datasets, preprocessing, feature definitions, models, validation, explainability, confound audit, limitations.
-- [`docs/DEVPOST.md`](docs/DEVPOST.md): Devpost submission draft.
+- [`docs/DEVPOST.md`](docs/DEVPOST.md): final Devpost submission text (ready to submit).
 - [`data/README.md`](data/README.md): how to obtain the datasets.
 - [`docs/PLAN.md`](docs/PLAN.md): initial day-1 execution plan (kept for history; superseded by the methodology).
 
